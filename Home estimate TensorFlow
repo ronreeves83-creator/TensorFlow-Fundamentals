@@ -1,0 +1,19 @@
+import tensorflow as tf
+import numpy as np
+
+# Example training data
+sqft = np.array([600, 800, 1000, 1200], dtype=float)
+price = np.array([150000, 180000, 210000, 240000], dtype=float)
+
+# Build a model with 1 input and 1 output
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(units=1, input_shape=[1])
+])
+
+model.compile(optimizer='adam', loss='mean_squared_error')
+
+# Train the model
+model.fit(sqft, price, epochs=500, verbose=False)
+
+# Predict
+print(model.predict([1400]))
